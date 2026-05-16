@@ -1,0 +1,129 @@
+# oblation-os .gitignore
+# started this around 1am, não mexa aqui sem falar comigo primeiro — Benedikt
+
+# ========================
+# build output
+# ========================
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+
+# ========================
+# env / secrets
+# honestly why do people keep committing .env files
+# fez isso de novo, CR-2291 ainda em aberto
+# ========================
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+config/local.*
+local.config.*
+credentials.json
+service_account.json
+
+# stripe, twilio etc — если кто-то закоммитит ключи снова, я сломаю пальцы
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*.crt
+*.cer
+vault_token
+.vault_token
+
+# ========================
+# node / frontend (do we still have frontend? ask Osei)
+# ========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+.yarn/cache
+.yarn/unplugged
+.parcel-cache/
+.next/
+.nuxt/
+
+# ========================
+# python
+# ========================
+venv/
+.venv/
+env/
+*.egg
+pip-wheel-metadata/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ========================
+# IDEs — stop committing .idea Fatima, bitte
+# ========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# docker local overrides
+# ========================
+docker-compose.override.yml
+docker-compose.local.yml
+
+# ========================
+# database / migrations local state
+# ========================
+*.sqlite
+*.sqlite3
+*.db
+db_dumps/
+migrations/local/
+
+# ========================
+# logs — JIRA-8827 was literally just someone committing logs
+# ========================
+logs/
+*.log
+log/
+
+# ========================
+# tithe calculation engine — artefatos locais, não commitar
+# ========================
+tithe_engine/.scratch/
+tithe_engine/calibration_output/
+ledger_snapshots/
+*.ledger.bak
+
+# terraform (TODO: ask Dmitri if we're even using this anymore, blocked since March 14)
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!example.tfvars
+
+# misc
+*.orig
+*.rej
+.scratch/
+scratch/
+tmp/
+temp/
+TODO_local.md
